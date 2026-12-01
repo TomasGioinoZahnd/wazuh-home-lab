@@ -1,0 +1,13 @@
+# Nunca subir credenciales ni claves
+*.key
+*.pem
+*.env
+wazuh-install-files.tar
+passwords*.txt
+notas-privadas*
+User admin.txt
+*admin*.txt
+Captura de pantalla*
+
+# Capturas sueltas en la raiz: solo se suben las de docs/img
+/*.png
