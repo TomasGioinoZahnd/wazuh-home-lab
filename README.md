@@ -29,7 +29,7 @@ Laboratorio personal de SIEM/XDR con **Wazuh** sobre VirtualBox, orientado a pra
 | # | Escenario | Técnica MITRE ATT&CK | Estado |
 |---|---|---|---|
 | 1 | [Fuerza bruta SSH](scenarios/01-ssh-brute-force.md) | T1110.001, T1021.004 | Hecho |
-| 2 | Active Response: bloqueo automático de IP | T1110 | Pendiente |
+| 2 | [Active Response: bloqueo automático de IP](scenarios/02-active-response.md) | T1110 | Hecho |
 | 3 | File Integrity Monitoring | T1565 | Pendiente |
 
 ## Instalación resumida
@@ -50,6 +50,8 @@ Laboratorio personal de SIEM/XDR con **Wazuh** sobre VirtualBox, orientado a pra
 - **Error `No API available to connect` en el dashboard** justo tras instalar: era transitorio, el manager aún terminaba de arrancar. Se solucionó recargando.
 - **`wazuh-agent` no se puede instalar en el servidor**: conflicta con `wazuh-manager`. No hace falta, porque el manager ya monitorea el propio servidor.
 - **Kali sin internet**: la interfaz NAT no tenía IP; se solucionó pidiendo DHCP y asignando IP fija a la host-only.
+- **Kali perdió la IP fija tras reiniciar** (`eth1` tomó `192.168.56.101` por DHCP): se reinició el perfil con `nmcli con down/up hostonly`.
+- **Active Response no bloqueaba**: faltaba la regla 5712 (usuario inexistente) en `rules_id` y `sshd` cortaba solo con `PerSourcePenalties`. Detalle en el [escenario 2](scenarios/02-active-response.md).
 
 ## Capturas
 Están en [`docs/img/`](docs/img/).
