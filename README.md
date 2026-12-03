@@ -32,6 +32,7 @@ Laboratorio personal de SIEM/XDR con **Wazuh** sobre VirtualBox, orientado a pra
 | 2 | [Active Response: bloqueo automático de IP](scenarios/02-active-response.md) | T1110 | Hecho |
 | 3 | [File Integrity Monitoring](scenarios/03-file-integrity-monitoring.md) | T1565.001 | Hecho |
 | 4 | [Escalada de privilegios (usuario nuevo y sudo)](scenarios/04-privilege-escalation.md) | T1136.001, T1548.003 | Hecho |
+| 5 | [Escaneo de puertos con nmap](scenarios/05-port-scan-nmap.md) | T1046 | Hecho |
 
 ## Instalación resumida
 
