@@ -57,7 +57,7 @@ Resultado: 4 `Permission denied` y después `Connection reset`. **Wazuh no bloqu
 
 ### Diagnóstico
 1. **Regla equivocada.** Con un usuario inexistente, la regla que detecta la ráfaga es la **5712** ("sshd: brute force trying to get access to the system. Non existent user", nivel 10, 8 eventos en 120 s desde la misma IP). No estaba en `rules_id`; solo estaba la 5763, que cubre fallos de contraseña con usuario válido. Se agregó la 5712.
-2. **sshd se protegía solo.** OpenSSH 10.x penaliza a la IP con varios fallos (`PerSourcePenalties`) y le resetea las conexiones antes de llegar al umbral de 8 eventos de Wazuh. En este laboratorio se desactivó con `PerSourcePenalties no` en `/etc/ssh/sshd_config.d/99-lab.conf`, validando antes con `sshd -t`.
+2. **sshd se protegía solo.** OpenSSH 10.x penaliza a la IP con varios fallos (`PerSourcePenalties`) y le resetea las conexiones antes de llegar al umbral de 8 eventos de Wazuh. En este laboratorio se desactivó con `PerSourcePenalties no` (**solo para el laboratorio: no hacerlo en producción**, porque es una protección útil contra fuerza bruta) en `/etc/ssh/sshd_config.d/99-lab.conf`, validando antes con `sshd -t`.
 
 ![rules_id corregido](../docs/img/21c-regla-5712.png)
 

@@ -31,6 +31,7 @@ Laboratorio personal de SIEM/XDR con **Wazuh** sobre VirtualBox, orientado a pra
 | 1 | [Fuerza bruta SSH](scenarios/01-ssh-brute-force.md) | T1110.001, T1021.004 | Hecho |
 | 2 | [Active Response: bloqueo automático de IP](scenarios/02-active-response.md) | T1110 | Hecho |
 | 3 | [File Integrity Monitoring](scenarios/03-file-integrity-monitoring.md) | T1565.001 | Hecho |
+| 4 | [Escalada de privilegios (usuario nuevo y sudo)](scenarios/04-privilege-escalation.md) | T1136.001, T1548.003 | Hecho |
 
 ## Instalación resumida
 
